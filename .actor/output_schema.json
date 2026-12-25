@@ -1,0 +1,14 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Output schema of Sitemap & Docs to RAG Markdown Chunks",
+  "description": "Extracted Markdown pages and RAG chunks stored in the default dataset.",
+  "type": "object",
+  "properties": {
+    "extractedPages": {
+      "type": "string",
+      "title": "Extracted Pages & RAG Chunks",
+      "description": "Dataset items containing clean Markdown, heading-aware RAG chunks, token counts, and SHA-256 content hashes.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
