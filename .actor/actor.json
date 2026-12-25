@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "sitemap-to-rag-markdown",
+  "title": "Sitemap & Docs to RAG Markdown Chunks",
+  "description": "Auto-discover pages from llms.txt, sitemap.xml, or start URLs and extract clean LLM-ready Markdown + heading-aware RAG chunks with SHA-256 content hashes and token counts. Pure HTTP — 10x faster and cheaper than browser crawlers.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "python-empty",
+    "generatedBy": "Grok Bot"
+  },
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

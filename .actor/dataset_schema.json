@@ -1,0 +1,110 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Extracted Pages",
+      "transformation": {
+        "fields": [
+          "url",
+          "title",
+          "discoverySource",
+          "wordCount",
+          "estimatedTokens",
+          "chunkCount",
+          "lastmod",
+          "contentHash",
+          "fetchedAt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "url": {
+            "label": "URL",
+            "format": "link"
+          },
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "discoverySource": {
+            "label": "Source",
+            "format": "text"
+          },
+          "wordCount": {
+            "label": "Words",
+            "format": "number"
+          },
+          "estimatedTokens": {
+            "label": "Est. Tokens",
+            "format": "number"
+          },
+          "chunkCount": {
+            "label": "Chunks",
+            "format": "number"
+          },
+          "lastmod": {
+            "label": "Last Modified",
+            "format": "text"
+          },
+          "contentHash": {
+            "label": "SHA-256",
+            "format": "text"
+          },
+          "fetchedAt": {
+            "label": "Fetched At",
+            "format": "date"
+          }
+        }
+      }
+    },
+    "chunks": {
+      "title": "RAG Chunks (Flat Mode)",
+      "transformation": {
+        "fields": [
+          "chunkId",
+          "url",
+          "title",
+          "headingHierarchy",
+          "chunkIndex",
+          "estimatedTokens",
+          "text"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "chunkId": {
+            "label": "Chunk ID",
+            "format": "text"
+          },
+          "url": {
+            "label": "URL",
+            "format": "link"
+          },
+          "title": {
+            "label": "Page Title",
+            "format": "text"
+          },
+          "headingHierarchy": {
+            "label": "Heading Breadcrumb",
+            "format": "text"
+          },
+          "chunkIndex": {
+            "label": "Index",
+            "format": "number"
+          },
+          "estimatedTokens": {
+            "label": "Tokens",
+            "format": "number"
+          },
+          "text": {
+            "label": "Chunk Text",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}

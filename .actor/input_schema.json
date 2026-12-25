@@ -1,0 +1,134 @@
+{
+  "title": "Sitemap & Docs to RAG Markdown Chunks Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "startUrls": {
+      "title": "Start URLs (Docs Site, Sitemap, or llms.txt)",
+      "type": "array",
+      "description": "One or more website root URLs, documentation URLs, sitemap.xml URLs, or llms.txt URLs to extract.",
+      "editor": "requestListSources",
+      "default": [
+        {
+          "url": "https://fastapi.tiangolo.com"
+        }
+      ],
+      "prefill": [
+        {
+          "url": "https://fastapi.tiangolo.com"
+        }
+      ]
+    },
+    "discoveryMode": {
+      "title": "URL Discovery Mode",
+      "type": "string",
+      "description": "How to discover pages from each start URL. 'auto' checks llms.txt first, then robots.txt & sitemap.xml, falling back to the start URL itself.",
+      "default": "auto",
+      "enum": [
+        "auto",
+        "llms_txt",
+        "sitemap",
+        "urls_only"
+      ],
+      "enumTitles": [
+        "Auto (llms.txt -> sitemap.xml -> start URL)",
+        "llms.txt only",
+        "Sitemap XML only",
+        "Start URLs only (no discovery)"
+      ]
+    },
+    "includePatterns": {
+      "title": "Include URL Patterns (Regex)",
+      "type": "array",
+      "description": "Optional list of regex patterns. If provided, only URLs matching at least one pattern are crawled (e.g. '/tutorial/', '/docs/').",
+      "editor": "stringList",
+      "default": [],
+      "prefill": [
+        "/tutorial/"
+      ]
+    },
+    "excludePatterns": {
+      "title": "Exclude URL Patterns (Regex)",
+      "type": "array",
+      "description": "Optional list of regex patterns to skip (e.g. localized paths, changelogs, or archive pages).",
+      "editor": "stringList",
+      "default": []
+    },
+    "modifiedAfter": {
+      "title": "Modified After (ISO Date for Incremental Sync)",
+      "type": "string",
+      "description": "Optional YYYY-MM-DD date. When sitemap <lastmod> metadata is present, skips pages last modified before this date.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "maxPages": {
+      "title": "Max Pages to Extract",
+      "type": "integer",
+      "description": "Maximum number of pages to fetch and convert to Markdown.",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "outputMode": {
+      "title": "Output Mode",
+      "type": "string",
+      "description": "'pages' outputs one dataset row per page with embedded RAG chunks. 'chunks' outputs one flat row per chunk ready for direct vector DB upsert.",
+      "default": "pages",
+      "enum": [
+        "pages",
+        "chunks"
+      ],
+      "enumTitles": [
+        "Pages (1 row per page with chunks array)",
+        "Flat RAG Chunks (1 row per chunk for vector DBs)"
+      ]
+    },
+    "chunkSizeTokens": {
+      "title": "Target Chunk Size (Tokens)",
+      "type": "integer",
+      "description": "Approximate maximum tokens per RAG chunk (~4 chars/token). Splits cleanly on Markdown headings and paragraph boundaries.",
+      "default": 500,
+      "minimum": 50,
+      "maximum": 8000
+    },
+    "chunkOverlapTokens": {
+      "title": "Chunk Overlap (Tokens)",
+      "type": "integer",
+      "description": "Approximate token overlap carried from the end of one chunk to the next.",
+      "default": 50,
+      "minimum": 0,
+      "maximum": 1000
+    },
+    "includeRawMarkdown": {
+      "title": "Include Full Page Markdown",
+      "type": "boolean",
+      "description": "Include the full extracted Markdown string in each page record (pages mode).",
+      "default": true
+    },
+    "respectRobotsTxt": {
+      "title": "Respect robots.txt",
+      "type": "boolean",
+      "description": "Check site robots.txt rules and skip disallowed paths.",
+      "default": true
+    },
+    "maxConcurrency": {
+      "title": "Max Concurrent Requests",
+      "type": "integer",
+      "description": "Number of simultaneous HTTP requests (keep <= 10 for polite crawling).",
+      "default": 8,
+      "minimum": 1,
+      "maximum": 25
+    },
+    "requestTimeoutSecs": {
+      "title": "Request Timeout (Seconds)",
+      "type": "integer",
+      "description": "HTTP timeout per page request in seconds.",
+      "default": 20,
+      "minimum": 5,
+      "maximum": 120
+    }
+  },
+  "required": [
+    "startUrls"
+  ]
+}
